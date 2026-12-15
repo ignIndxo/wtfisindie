@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import photo from "../assets/hero.jpg";
+import { site } from "../config/site";
 ---
 
 <div class="hero-visual">
@@ -12,7 +13,12 @@ import photo from "../assets/hero.jpg";
       sizes="(max-width: 900px) 75vw, 520px"
       loading="eager"
     />
-    <span class="photo-note">THURSDAY NIGHT</span>
+    <span class="photo-note">
+      THURSDAY NIGHT · PHOTO BY{" "}
+      <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+        @{site.photographer.handle.toUpperCase()}
+      </a>
+    </span>
   </div>
   <div class="disc" aria-hidden="true">
     <div><span>WTF</span><span>IS</span><span>INDIE?</span></div>
@@ -49,6 +55,11 @@ import photo from "../assets/hero.jpg";
     display: block;
     padding-top: 12px;
     font: 0.65rem var(--font-mono);
+  }
+
+  .photo-note a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .disc {
@@ -109,6 +120,11 @@ import photo from "../assets/hero.jpg";
 
     .disc {
       right: -7%;
+    }
+
+    /* Keep the caption clear of the record: wrap before it reaches it. */
+    .photo-note {
+      padding-right: 4.5rem;
     }
   }
 
