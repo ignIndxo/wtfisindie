@@ -4,7 +4,6 @@ import photo from "../assets/hero.jpg";
 ---
 
 <div class="hero-visual">
-  <p class="cutout-label cutout-label-top">NEW NOISE / OLD HABITS</p>
   <div class="photo-frame hero-photo">
     <Image
       src={photo}
@@ -13,12 +12,11 @@ import photo from "../assets/hero.jpg";
       sizes="(max-width: 900px) 75vw, 520px"
       loading="eager"
     />
-    <span class="photo-note">WTF, THURSDAY NIGHT</span>
+    <span class="photo-note">THURSDAY NIGHT</span>
   </div>
   <div class="disc" aria-hidden="true">
     <div>WTF</div>
   </div>
-  <p class="tape">DANCE FIRST / ASK LATER</p>
 </div>
 
 <style>
@@ -85,37 +83,6 @@ import photo from "../assets/hero.jpg";
     to {
       transform: rotate(360deg);
     }
-  }
-
-  .tape {
-    position: absolute;
-    z-index: 2;
-    top: 7%;
-    left: -12%;
-    margin: 0;
-    padding: 8px 18px;
-    background: var(--butter);
-    color: var(--black);
-    font: 500 0.65rem var(--font-mono);
-    box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
-    transform: rotate(-8deg);
-  }
-
-  .cutout-label {
-    position: absolute;
-    z-index: 3;
-    margin: 0;
-    padding: 0.32rem 0.5rem;
-    background: var(--ink);
-    color: var(--paper);
-    font: 500 0.56rem var(--font-mono);
-    letter-spacing: 0.06em;
-  }
-
-  .cutout-label-top {
-    top: -1.2rem;
-    right: 8%;
-    transform: rotate(3deg);
   }
 
   @media (max-width: 900px) {
