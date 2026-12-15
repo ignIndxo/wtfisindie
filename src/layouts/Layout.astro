@@ -6,12 +6,18 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title: string;
   description?: string;
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean;
 }
 
-const { title, description = "WTF is Indie? Southampton's indie night." } = Astro.props;
+const { title, description = "WTF is Indie? Southampton's indie night.", noindex = false } = Astro.props;
 
 // Link previews (Messages, Instagram, Facebook...) need an absolute image address.
 const shareImage = new URL("/og.jpg", Astro.site).href;
+
+// One address per page, so search engines don't treat wtfisindie.club/index.html and
+// wtfisindie.club/ (or a link with extra tags on it) as different pages.
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -21,8 +27,10 @@ const shareImage = new URL("/og.jpg", Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WTF is Indie?" />
+    {!noindex && <meta property="og:url" content={pageUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={shareImage} />
