@@ -1,11 +1,18 @@
 ---
-import photo from "../assets/placeholders/photo.svg";
+import { Image } from "astro:assets";
+import photo from "../assets/hero.jpg";
 ---
 
 <div class="hero-visual">
   <p class="cutout-label cutout-label-top">NEW NOISE / OLD HABITS</p>
   <div class="photo-frame hero-photo">
-    <img src={photo.src} alt="Placeholder for a photo from a WTF is Indie? night" />
+    <Image
+      src={photo}
+      alt="A packed, dancing crowd at a WTF is Indie? night, with Santa hats, paper crowns and neon painted walls"
+      widths={[560, 900, 1200]}
+      sizes="(max-width: 900px) 75vw, 520px"
+      loading="eager"
+    />
     <span class="photo-note">WTF, THURSDAY NIGHT</span>
   </div>
   <div class="disc" aria-hidden="true">
@@ -33,10 +40,11 @@ import photo from "../assets/placeholders/photo.svg";
     transform: rotate(3deg);
   }
 
-  .hero-photo img {
+  .hero-photo :global(img) {
+    display: block;
+    width: 100%;
     height: min(54vh, 560px);
     object-fit: cover;
-    filter: var(--photo-filter);
   }
 
   .photo-note {
@@ -115,7 +123,7 @@ import photo from "../assets/placeholders/photo.svg";
       width: min(75%, 500px);
     }
 
-    .hero-photo img {
+    .hero-photo :global(img) {
       height: min(65vw, 530px);
     }
   }
