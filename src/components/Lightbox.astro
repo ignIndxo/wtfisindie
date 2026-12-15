@@ -1,0 +1,97 @@
+---
+---
+
+<!--
+  A full-size photo viewer. Anything with data-full (the image address),
+  data-alt and data-caption opens it when clicked. Escape, the close button and
+  a click outside the photo all close it.
+-->
+<dialog class="lightbox" aria-label="Photo viewer">
+  <form method="dialog">
+    <button type="submit" aria-label="Close photo">CLOSE ×</button>
+  </form>
+  <figure>
+    <img alt="" src="" />
+    <figcaption></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".lightbox");
+  const image = dialog?.querySelector("img");
+  const caption = dialog?.querySelector("figcaption");
+
+  document.addEventListener("click", (event) => {
+    if (!dialog || !image || !caption) return;
+    const target = event.target as HTMLElement;
+
+    const opener = target.closest<HTMLElement>("[data-full]");
+    if (opener) {
+      image.src = opener.dataset.full ?? "";
+      image.alt = opener.dataset.alt ?? "";
+      caption.textContent = opener.dataset.caption ?? "";
+      dialog.showModal();
+    } else if (target === dialog) {
+      dialog.close(); // a click on the dark area around the photo
+    }
+  });
+</script>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    margin: 0;
+    padding: 5vh 5vw;
+    border: 0;
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
+    color: var(--ink);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  /* Stop the page behind scrolling while a photo is open. */
+  :global(body:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+
+  form {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+  }
+
+  button {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    font: 0.7rem var(--font-mono);
+  }
+
+  figure {
+    max-width: min(900px, 85vw);
+    margin: 0;
+    padding: 12px 12px 42px;
+    background: var(--paper);
+  }
+
+  img {
+    max-height: 75vh;
+    object-fit: contain;
+  }
+
+  figcaption {
+    padding-top: 12px;
+    font: 0.65rem var(--font-mono);
+  }
+</style>
