@@ -1,11 +1,17 @@
 ---
-import { latestIssue, site } from "../config/site";
+import { getCollection } from "astro:content";
+import { site } from "../config/site";
 import { getEvents } from "../lib/events";
 import { buildTickerItems } from "../lib/ticker";
+import { newestFirst } from "../lib/zine";
 import HeroVisual from "./HeroVisual.astro";
 import Ticker from "./Ticker.astro";
 
-const tickerItems = buildTickerItems(getEvents()[0]?.title, latestIssue);
+const [latestArticle] = newestFirst(await getCollection("zine"));
+const tickerItems = buildTickerItems({
+  nextEventTitle: getEvents()[0]?.title,
+  latestZineTitle: latestArticle?.data.title,
+});
 ---
 
 <section class="hero">

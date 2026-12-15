@@ -4,6 +4,10 @@ export const site = {
   fatsomaUrl: "https://www.fatsoma.com/p/wtfisindie",
   instagramUrl: "https://www.instagram.com/whatthefuckisindie",
   facebookUrl: "https://www.facebook.com/p/WTF-is-indie-100090503242826/",
+  /** Credited under the gallery and on the hero photo. */
+  photographer: { handle: "photosbyconnieli", url: "https://www.instagram.com/photosbyconnieli" },
+  /** Shown in the footer: who built the website. */
+  builder: { name: "Indigo W-G", url: "https://indigowg.com" },
   // Base64 so the address is never in the page HTML as plain text (spam bots).
   // Decoded in the browser only when someone interacts with the Contact link.
   contactEncoded: "d2hhdHRoZWhlbGxpc2luZGllQGdtYWlsLmNvbQ==",
@@ -15,8 +19,4 @@ export const nav = [
   { label: "THE ZINE", href: "/#zine" },
   { label: "PHOTOS", href: "/#gallery" },
   { label: "MERCH", href: "/#merch" },
-  { label: "ABOUT", href: "/#about" },
 ] as const;
-
-// Placeholder until the zine content supplies the latest issue number.
-export const latestIssue = 4;

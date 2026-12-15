@@ -9,6 +9,9 @@ interface Props {
 }
 
 const { title, description = "WTF is Indie? Southampton's indie night." } = Astro.props;
+
+// Link previews (Messages, Instagram, Facebook...) need an absolute image address.
+const shareImage = new URL("/og.jpg", Astro.site).href;
 ---
 
 <!doctype html>
@@ -18,6 +21,16 @@ const { title, description = "WTF is Indie? Southampton's indie night." } = Astr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WTF is Indie?" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="A packed, dancing crowd at a WTF is Indie? night" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/NIGHTJUMP.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       // Apply the saved theme before first paint to avoid a flash.

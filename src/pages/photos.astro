@@ -46,7 +46,12 @@ const nights = await Promise.all(
           <h2 id={night.folder} class="display-heading">
             {heading}
           </h2>
-          <p class="date">{date}</p>
+          <p class="date">
+            {date} · PHOTOS BY{" "}
+            <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+              @{site.photographer.handle.toUpperCase()}
+            </a>
+          </p>
           <div class="grid">
             {photos.map(({ photo, full }) => (
               <button
@@ -67,6 +72,16 @@ const nights = await Promise.all(
           </div>
         </section>
       ))
+    }
+
+    {
+      nights.length > 0 && (
+        <p class="takedown">
+          Not happy with a photo of you? Message us on{" "}
+          <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll
+          take it down.
+        </p>
+      )
     }
 
     <p class="elsewhere">
@@ -108,6 +123,11 @@ const nights = await Promise.all(
     letter-spacing: 0.1em;
   }
 
+  .date a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
@@ -131,7 +151,17 @@ const nights = await Promise.all(
     aspect-ratio: 4 / 3;
     height: auto;
     object-fit: cover;
-    filter: var(--photo-filter);
+  }
+
+  .takedown {
+    max-width: 34rem;
+    margin: 4rem 0 0;
+    font: 0.68rem/1.7 var(--font-mono);
+  }
+
+  .takedown a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .empty {

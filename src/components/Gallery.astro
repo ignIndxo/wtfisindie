@@ -55,6 +55,27 @@ const hasPhotos = photos.length > 0;
       ALBUMS ON FACEBOOK ↗
     </a>
   </div>
+
+  {
+    hasPhotos && (
+      <p class="credit">
+        PHOTOS BY{" "}
+        <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+          @{site.photographer.handle.toUpperCase()}
+        </a>
+      </p>
+    )
+  }
+
+  {
+    hasPhotos && (
+      <p class="takedown">
+        Not happy with a photo of you? Message us on{" "}
+        <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll take
+        it down.
+      </p>
+    )
+  }
 </section>
 
 <style>
@@ -62,12 +83,18 @@ const hasPhotos = photos.length > 0;
     overflow: hidden;
   }
 
+  /* Two columns of landscape prints, each tilted a little like photos on a table. */
   .grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.8fr 1fr;
-    grid-template-rows: repeat(2, minmax(220px, 330px));
-    gap: 2rem;
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.6rem 2.2rem;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .grid[data-count="1"] {
+    grid-template-columns: minmax(0, 32rem);
+    justify-content: center;
   }
 
   .photo {
@@ -91,13 +118,14 @@ const hasPhotos = photos.length > 0;
     transform: rotate(0deg) scale(1.025);
   }
 
+  /* The photos are in colour: the club's own pictures, not a photocopy. */
   .photo :global(img),
   .photo > img {
+    display: block;
     width: 100%;
-    height: 100%;
-    min-height: 220px;
+    height: auto;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
-    filter: var(--photo-filter);
   }
 
   .photo span {
@@ -108,39 +136,19 @@ const hasPhotos = photos.length > 0;
   }
 
   .photo:nth-child(1) {
-    grid-row: 1 / 3;
-    height: 82%;
-    transform: rotate(-3deg);
+    transform: rotate(-2.5deg);
   }
 
   .photo:nth-child(2) {
-    align-self: end;
-    transform: rotate(3deg);
-  }
-
-  .photo:nth-child(3) {
-    grid-row: 1 / 3;
-    height: 92%;
     transform: rotate(2deg);
   }
 
+  .photo:nth-child(3) {
+    transform: rotate(1.5deg);
+  }
+
   .photo:nth-child(4) {
-    transform: rotate(-4deg);
-  }
-
-  /* With one or two photos the mosaic would have gaps, so lay them out plainly. */
-  .grid[data-count="1"],
-  .grid[data-count="2"] {
-    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 26rem));
-    grid-template-rows: auto;
-    justify-content: center;
-  }
-
-  .grid[data-count="1"] .photo,
-  .grid[data-count="2"] .photo {
-    grid-row: auto;
-    height: auto;
-    align-self: auto;
+    transform: rotate(-2deg);
   }
 
   .more {
@@ -152,33 +160,31 @@ const hasPhotos = photos.length > 0;
     margin-top: 4rem;
   }
 
-  @media (max-width: 900px) {
-    .grid {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: repeat(2, minmax(280px, 450px));
-    }
+  .credit {
+    margin: 2.5rem 0 0;
+    font: 500 0.68rem/1.7 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
 
-    .photo:nth-child(n) {
-      grid-row: auto;
-      height: 92%;
-    }
+  .takedown {
+    max-width: 34rem;
+    margin: 0.8rem auto 0;
+    font: 0.68rem/1.7 var(--font-mono);
+    text-align: center;
+  }
+
+  .credit a,
+  .takedown a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 600px) {
     .grid {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto;
-      gap: 2.8rem;
-      padding: 0 6vw;
-    }
-
-    .photo:nth-child(n) {
-      height: auto;
-    }
-
-    .photo :global(img),
-    .photo > img {
-      height: 340px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.4rem;
+      padding: 0 3vw;
     }
   }
 </style>

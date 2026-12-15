@@ -1,17 +1,28 @@
 ---
-import photo from "../assets/placeholders/photo.svg";
+import { Image } from "astro:assets";
+import photo from "../assets/hero.jpg";
+import { site } from "../config/site";
 ---
 
 <div class="hero-visual">
-  <p class="cutout-label cutout-label-top">NEW NOISE / OLD HABITS</p>
   <div class="photo-frame hero-photo">
-    <img src={photo.src} alt="Placeholder for a photo from a WTF is Indie? night" />
-    <span class="photo-note">WTF, THURSDAY NIGHT</span>
+    <Image
+      src={photo}
+      alt="A packed, dancing crowd at a WTF is Indie? night, with Santa hats, paper crowns and neon painted walls"
+      widths={[560, 900, 1200]}
+      sizes="(max-width: 900px) 75vw, 520px"
+      loading="eager"
+    />
+    <span class="photo-note">
+      THURSDAY NIGHT · PHOTO BY{" "}
+      <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+        @{site.photographer.handle.toUpperCase()}
+      </a>
+    </span>
   </div>
   <div class="disc" aria-hidden="true">
-    <div>WTF</div>
+    <div><span>WTF</span><span>IS</span><span>INDIE?</span></div>
   </div>
-  <p class="tape">DANCE FIRST / ASK LATER</p>
 </div>
 
 <style>
@@ -33,16 +44,22 @@ import photo from "../assets/placeholders/photo.svg";
     transform: rotate(3deg);
   }
 
-  .hero-photo img {
+  .hero-photo :global(img) {
+    display: block;
+    width: 100%;
     height: min(54vh, 560px);
     object-fit: cover;
-    filter: var(--photo-filter);
   }
 
   .photo-note {
     display: block;
     padding-top: 12px;
     font: 0.65rem var(--font-mono);
+  }
+
+  .photo-note a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .disc {
@@ -59,18 +76,25 @@ import photo from "../assets/placeholders/photo.svg";
       radial-gradient(circle, var(--paper) 0 9%, var(--ink) 10% 12%, transparent 13%),
       repeating-radial-gradient(circle, var(--black) 0 5px, #28282d 6px, var(--black) 8px);
     box-shadow: 4px 5px 0 var(--pink);
+    container-type: inline-size; /* lets the label's text scale with the record */
     animation: spin 16s linear infinite;
   }
 
+  /* The pink centre label: WTF / IS / INDIE on three lines. */
   .disc div {
-    display: grid;
-    width: 38%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 46%;
     aspect-ratio: 1;
-    place-items: center;
     border-radius: 50%;
     background: var(--pink);
     color: #f8f4eb;
-    font: 0.65rem var(--font-mono);
+    font-family: var(--font-display);
+    font-size: 11.5cqw;
+    font-style: italic;
+    line-height: 0.92;
   }
 
   @keyframes spin {
@@ -79,43 +103,12 @@ import photo from "../assets/placeholders/photo.svg";
     }
   }
 
-  .tape {
-    position: absolute;
-    z-index: 2;
-    top: 7%;
-    left: -12%;
-    margin: 0;
-    padding: 8px 18px;
-    background: var(--butter);
-    color: var(--black);
-    font: 500 0.65rem var(--font-mono);
-    box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
-    transform: rotate(-8deg);
-  }
-
-  .cutout-label {
-    position: absolute;
-    z-index: 3;
-    margin: 0;
-    padding: 0.32rem 0.5rem;
-    background: var(--ink);
-    color: var(--paper);
-    font: 500 0.56rem var(--font-mono);
-    letter-spacing: 0.06em;
-  }
-
-  .cutout-label-top {
-    top: -1.2rem;
-    right: 8%;
-    transform: rotate(3deg);
-  }
-
   @media (max-width: 900px) {
     .hero-visual {
       width: min(75%, 500px);
     }
 
-    .hero-photo img {
+    .hero-photo :global(img) {
       height: min(65vw, 530px);
     }
   }
@@ -127,6 +120,11 @@ import photo from "../assets/placeholders/photo.svg";
 
     .disc {
       right: -7%;
+    }
+
+    /* Keep the caption clear of the record: wrap before it reaches it. */
+    .photo-note {
+      padding-right: 4.5rem;
     }
   }
 

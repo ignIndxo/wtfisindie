@@ -18,18 +18,34 @@ describe("shortEventName", () => {
 });
 
 describe("buildTickerItems", () => {
-  it("leads with the next event", () => {
-    expect(buildTickerItems("WTF IS INDIE? Blur Special! 🍋", 4)).toEqual([
+  it("names the next event and the newest zine article", () => {
+    expect(
+      buildTickerItems({
+        nextEventTitle: "WTF IS INDIE? Blur Special! 🍋",
+        latestZineTitle: "The Strokes Live at the O2",
+      }),
+    ).toEqual([
       "BLUR SPECIAL TICKETS OUT",
       "BEST CLUB NIGHT IN SOUTHAMPTON",
-      "ISSUE 004 OUT NOW",
+      "NEW IN THE ZINE: THE STROKES LIVE AT THE O2",
     ]);
   });
 
   it("drops the ticket line when there are no upcoming events", () => {
-    expect(buildTickerItems(undefined, 12)).toEqual([
+    expect(buildTickerItems({ latestZineTitle: "A Review" })).toEqual([
       "BEST CLUB NIGHT IN SOUTHAMPTON",
-      "ISSUE 012 OUT NOW",
+      "NEW IN THE ZINE: A REVIEW",
     ]);
+  });
+
+  it("drops the zine line when there are no articles", () => {
+    expect(buildTickerItems({ nextEventTitle: "WTF IS INDIE? Blur Special!" })).toEqual([
+      "BLUR SPECIAL TICKETS OUT",
+      "BEST CLUB NIGHT IN SOUTHAMPTON",
+    ]);
+  });
+
+  it("keeps the club line when there is nothing else", () => {
+    expect(buildTickerItems({})).toEqual(["BEST CLUB NIGHT IN SOUTHAMPTON"]);
   });
 });
