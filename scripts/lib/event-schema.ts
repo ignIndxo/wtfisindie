@@ -37,8 +37,3 @@ export const fatsomaEventSchema = z
   });
 
 export type FatsomaEvent = z.infer<typeof fatsomaEventSchema>;
-
-/** The site only lists Southampton nights; out-of-town events are left off. */
-export function isInSouthampton(event: FatsomaEvent): boolean {
-  return event.location.address.addressLocality.toLowerCase() === "southampton";
-}

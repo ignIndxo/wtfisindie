@@ -1,7 +1,7 @@
 import { setTimeout as wait } from "node:timers/promises";
 import { site } from "../../src/config/site.ts";
 import type { WtfEvent } from "../../src/lib/events.ts";
-import { isInSouthampton, type FatsomaEvent } from "./event-schema.ts";
+import type { FatsomaEvent } from "./event-schema.ts";
 import { fetchPage } from "./fetch-page.ts";
 import { parseEventPage } from "./parse-event.ts";
 import { parseListing } from "./parse-listing.ts";
@@ -33,8 +33,9 @@ function toWtfEvent(event: FatsomaEvent): WtfEvent {
 }
 
 /**
- * The club's Southampton events from Fatsoma, soonest first. All or nothing:
- * if any page can't be read, this throws rather than return a partial list.
+ * The club's events from Fatsoma, wherever they are, soonest first. All or
+ * nothing: if any page can't be read, this throws rather than return a partial
+ * list.
  */
 export async function scrapeEvents(options: ScrapeOptions = {}): Promise<WtfEvent[]> {
   const { getPage = fetchPage, pause = () => wait(1000), allowEmpty = false } = options;
@@ -56,7 +57,7 @@ export async function scrapeEvents(options: ScrapeOptions = {}): Promise<WtfEven
     } catch (error) {
       throw new Error(`Failed on ${link}\n${(error as Error).message}`, { cause: error });
     }
-    if (CALLED_OFF.test(event.eventStatus ?? "") || !isInSouthampton(event)) continue;
+    if (CALLED_OFF.test(event.eventStatus ?? "")) continue;
     events.push(toWtfEvent(event));
   }
 

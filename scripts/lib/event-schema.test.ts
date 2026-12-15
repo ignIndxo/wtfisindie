@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fatsomaEventSchema, isInSouthampton } from "./event-schema";
+import { fatsomaEventSchema } from "./event-schema";
 
 /** Same shape as a real event page, with made-up details. */
 const sample = {
@@ -18,11 +18,6 @@ const sample = {
   },
   offers: [{ "@type": "Offer", price: 4, priceCurrency: "GBP", availability: "InStock" }],
 };
-
-const inTown = (addressLocality: string) => ({
-  ...sample,
-  location: { ...sample.location, address: { addressLocality } },
-});
 
 describe("fatsomaEventSchema", () => {
   it("accepts an event with everything the site needs", () => {
@@ -50,15 +45,5 @@ describe("fatsomaEventSchema", () => {
   it("rejects an event whose town is missing, rather than guessing", () => {
     const noTown = { ...sample, location: { name: "Somewhere", address: {} } };
     expect(fatsomaEventSchema.safeParse(noTown).success).toBe(false);
-  });
-});
-
-describe("isInSouthampton", () => {
-  it.each([
-    ["Southampton", true],
-    ["  SOUTHAMPTON  ", true],
-    ["Brighton and Hove", false],
-  ])("for %j is %s", (town, expected) => {
-    expect(isInSouthampton(fatsomaEventSchema.parse(inTown(town)))).toBe(expected);
   });
 });
