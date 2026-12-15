@@ -14,7 +14,7 @@ try {
   await writeFile(temporary, `${JSON.stringify(events, null, 2)}\n`);
   await rename(temporary, output);
 
-  console.log(`Saved ${events.length} Southampton event(s) to src/data/events.json`);
+  console.log(`Saved ${events.length} event(s) to src/data/events.json`);
   for (const event of events) console.log(`  ${event.start.slice(0, 10)}  ${event.title}`);
 } catch (error) {
   console.error(`Scrape failed; the events file was not changed.\n${(error as Error).message}`);

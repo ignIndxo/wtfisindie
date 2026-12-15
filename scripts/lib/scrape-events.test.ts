@@ -45,9 +45,9 @@ const run = (overrides: Record<string, string> = {}, allowEmpty = false) =>
 const noLinks = listing.replace(/<a [^>]*\/e\/[^>]*>.*?<\/a>/g, "");
 
 describe("scrapeEvents", () => {
-  it("returns Southampton events soonest first, in the site's shape", async () => {
+  it("returns events soonest first, in the site's shape", async () => {
     const events = await run();
-    expect(events.map((event) => event.id)).toEqual(["bbbb2222", "aaaa1111"]);
+    expect(events.map((event) => event.id)).toEqual(["bbbb2222", "cccc3333", "aaaa1111"]);
     expect(events[0]).toEqual({
       id: "bbbb2222",
       slug: "second-sample",
@@ -61,6 +61,11 @@ describe("scrapeEvents", () => {
     });
   });
 
+  it("keeps events in other towns, with their own town", async () => {
+    const events = await run();
+    expect(events.find((event) => event.id === "cccc3333")?.city).toBe("Brighton and Hove");
+  });
+
   it.each(["EventCancelled", "https://schema.org/EventPostponed"])(
     "leaves out an event marked %s",
     async (status) => {
@@ -69,7 +74,7 @@ describe("scrapeEvents", () => {
           EventScheduled: status,
         }),
       });
-      expect(events.map((event) => event.id)).toEqual(["aaaa1111"]);
+      expect(events.map((event) => event.id)).toEqual(["cccc3333", "aaaa1111"]);
     },
   );
 
