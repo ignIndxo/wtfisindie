@@ -11,7 +11,9 @@ const events = getEvents();
   <SectionHeading eyebrow="DIARY DATES">
     UPCOMING<br /><em>NIGHTS</em>
     <Fragment slot="note">
-      NO DRESS CODE.<br />NO GUEST LIST DRAMA.<br />JUST TURN UP.
+      GET UR TICKETS ON{" "}
+      <a class="ticket-link" href={site.fatsomaUrl} target="_blank" rel="noopener noreferrer">FATSOMA</a>.<br />BUY
+      ON DOOR WITH CASH.<br />OR BUY IN CLOWNS.
     </Fragment>
   </SectionHeading>
 
@@ -73,7 +75,8 @@ const events = getEvents();
     font: 0.75rem/1.6 var(--font-mono);
   }
 
-  .no-events a {
+  .no-events a,
+  .ticket-link {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
