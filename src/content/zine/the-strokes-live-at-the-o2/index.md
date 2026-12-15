@@ -2,6 +2,7 @@
 title: The Strokes Live at the O2
 section: Live review
 author: Clive Pringle
+teaser: Maybe the best show I’ve seen since The 1975 at Reading 2022.
 added: 2026-11-25
 photos:
   - file: ./stage.jpg

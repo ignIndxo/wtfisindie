@@ -12,6 +12,8 @@ const zine = defineCollection({
       /** The kind of piece, e.g. "Live review". */
       section: z.string(),
       author: z.string(),
+      /** One or two sentences shown on the home page. */
+      teaser: z.string(),
       /** When it was added to the site. The newest article is featured first. */
       added: z.coerce.date(),
       /** The first photo is the main one. */

@@ -29,6 +29,7 @@ put the photos and an `index.md`:
 title: The header
 section: Live review
 author: Writer's name
+teaser: A sentence or two for the home page.
 added: 2026-11-25
 photos:
   - file: ./photo.jpg
@@ -38,6 +39,9 @@ photos:
 
 The main text. Leave a blank line between paragraphs.
 ```
+
+The article with the latest `added` date is featured on the home page, and older
+ones are listed under it.
 
 Write in normal sentence case; the design decides what appears in capitals. This
 repository is public, so only add words and photos that can be published.
