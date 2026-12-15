@@ -18,6 +18,34 @@ whenever you want the latest ones.
 | `npm test`        | Run the tests                           |
 | `npm run scrape`  | Fetch events from Fatsoma               |
 
+## Adding a zine article
+
+Make a folder in `src/content/zine/`. Its name becomes the web address
+(`/zine/<folder-name>/`), so use lower-case words joined by hyphens. Inside it,
+put the photos and an `index.md`:
+
+```markdown
+---
+title: The header
+section: Live review
+author: Writer's name
+teaser: A sentence or two for the home page.
+added: 2026-11-25
+photos:
+  - file: ./photo.jpg
+    alt: What the photo shows, for people who can't see it
+    caption: Optional caption
+---
+
+The main text. Leave a blank line between paragraphs.
+```
+
+The article with the latest `added` date is featured on the home page, and older
+ones are listed under it.
+
+Write in normal sentence case; the design decides what appears in capitals. This
+repository is public, so only add words and photos that can be published.
+
 ## Publishing
 
 Once this is on `main` and the repository's Pages source is set to "GitHub

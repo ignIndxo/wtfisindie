@@ -8,11 +8,12 @@ export const site = {
   contactEncoded: "d2hhdHRoZWhlbGxpc2luZGllQGdtYWlsLmNvbQ==",
 } as const;
 
+// Rooted at "/" so the links also work from pages other than the home page.
 export const nav = [
-  { label: "NIGHTS", href: "#events" },
-  { label: "THE ZINE", href: "#zine" },
-  { label: "PHOTOS", href: "#gallery" },
-  { label: "ABOUT", href: "#about" },
+  { label: "NIGHTS", href: "/#events" },
+  { label: "THE ZINE", href: "/#zine" },
+  { label: "PHOTOS", href: "/#gallery" },
+  { label: "ABOUT", href: "/#about" },
 ] as const;
 
 // Placeholder until the zine content supplies the latest issue number.
