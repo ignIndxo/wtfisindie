@@ -1,0 +1,307 @@
+---
+import { getImage, Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import placeholder from "../assets/placeholders/photo.svg";
+import { site } from "../config/site";
+import { buyAction } from "../lib/merch";
+import { newestFirst } from "../lib/zine";
+import SectionHeading from "./SectionHeading.astro";
+
+const products = await Promise.all(
+  newestFirst(await getCollection("merch")).map(async (product) => {
+    const { Content } = await render(product);
+    const photos = await Promise.all(
+      product.data.photos.map(async ({ file, alt }) => ({
+        file,
+        alt,
+        full: (await getImage({ src: file, width: 1600, format: "webp" })).src,
+      })),
+    );
+    return {
+      product,
+      Content,
+      // The description is optional, so leave no gap when there isn't one.
+      hasText: Boolean(product.body?.trim()),
+      photos,
+      action: buyAction(product.data, site.instagramUrl),
+    };
+  }),
+);
+---
+
+<section class="merch section-shell" id="merch">
+  <SectionHeading eyebrow="MERCH">
+    WEAR<br /><em>IT</em>
+  </SectionHeading>
+
+  <div class="products">
+    {
+      products.map(({ product, Content, hasText, photos, action }) => {
+        const { title, price, sizes } = product.data;
+        const [main, ...others] = photos;
+        return (
+          <article class="product" aria-labelledby={`merch-${product.id}`}>
+            <div class="pictures">
+              {main && (
+                <button
+                  type="button"
+                  class="print"
+                  data-full={main.full}
+                  data-alt={main.alt}
+                  data-caption={title.toUpperCase()}
+                >
+                  <Image src={main.file} alt={main.alt} widths={[480, 800]} sizes="(max-width: 700px) 90vw, 460px" />
+                </button>
+              )}
+              {price && <span class="price">{price}</span>}
+              {others.length > 0 && (
+                <div class="thumbs">
+                  {others.map((photo) => (
+                    <button
+                      type="button"
+                      class="thumb"
+                      data-full={photo.full}
+                      data-alt={photo.alt}
+                      data-caption={title.toUpperCase()}
+                    >
+                      <Image src={photo.file} alt={photo.alt} widths={[160, 320]} sizes="120px" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div class="info">
+              <h3 id={`merch-${product.id}`} class="display-heading">
+                {/* A hyphenated word such as T-SHIRT stays on one line. */}
+                {title.split(" ").map((word, index) => (
+                  <>
+                    {index > 0 && " "}
+                    {word.includes("-") ? <span class="keep-together">{word}</span> : word}
+                  </>
+                ))}
+              </h3>
+              {hasText && (
+                <div class="description">
+                  <Content />
+                </div>
+              )}
+              {sizes.length > 0 && (
+                <div class="sizes">
+                  <p class="label">SIZES</p>
+                  <ul>{sizes.map((size) => <li>{size}</li>)}</ul>
+                </div>
+              )}
+              {action.href ? (
+                <a
+                  class="button button-dark"
+                  href={action.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {action.label} <b>↗</b>
+                </a>
+              ) : action.soldOut ? (
+                <span class="button sold-out">{action.label}</span>
+              ) : (
+                <p class="buy-note">{action.label}</p>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+    {
+      products.length === 0 && (
+        <article class="product placeholder">
+          <div class="pictures">
+            <div class="print">
+              <img src={placeholder.src} alt="Placeholder for a photo of the WTF is Indie? t-shirt" />
+            </div>
+          </div>
+          <div class="info">
+            <h3 class="display-heading">THE T-SHIRT</h3>
+            <p class="description">Details coming soon.</p>
+            <a class="button button-dark" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+              FOLLOW FOR NEWS <b>↗</b>
+            </a>
+          </div>
+        </article>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .products {
+    display: grid;
+    gap: 5rem;
+  }
+
+  /* A cream price-tag card with black ink, in both themes. */
+  .product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid var(--ink);
+    background: var(--white);
+    box-shadow: 10px 11px 0 var(--pink);
+    color: var(--black);
+  }
+
+  .pictures {
+    position: relative;
+  }
+
+  .print {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    border: 0;
+    background: #fff;
+    box-shadow: 3px 5px 14px rgb(0 0 0 / 30%);
+    transform: rotate(-2deg);
+  }
+
+  button.print {
+    cursor: zoom-in;
+  }
+
+  .print :global(img),
+  .print > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* A round price sticker over the photo's corner. */
+  .price {
+    position: absolute;
+    z-index: 2;
+    right: -0.6rem;
+    bottom: -1rem;
+    display: grid;
+    width: clamp(78px, 11vw, 104px);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 3px solid var(--black);
+    border-radius: 50%;
+    background: var(--pink);
+    color: #f8f4eb;
+    font: 400 clamp(1.3rem, 3vw, 1.9rem) var(--font-display);
+    font-style: italic;
+    transform: rotate(10deg);
+  }
+
+  .thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+
+  .thumb {
+    width: 64px;
+    padding: 3px;
+    border: 1px solid var(--black);
+    background: #fff;
+    cursor: zoom-in;
+  }
+
+  .thumb :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  h3 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+  }
+
+  .keep-together {
+    white-space: nowrap;
+  }
+
+  .description {
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .description :global(p) {
+    margin: 0 0 1em;
+  }
+
+  .label {
+    margin: 0 0 0.5rem;
+    font: 500 0.65rem var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  .sizes {
+    margin-bottom: 1.8rem;
+  }
+
+  .sizes ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sizes li {
+    min-width: 2.6rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--black);
+    font: 500 0.75rem var(--font-mono);
+    text-align: center;
+  }
+
+  /* Buttons here sit on cream, so use fixed colours rather than the theme's. */
+  .info :global(.button-dark) {
+    border-color: var(--black);
+    background: var(--black);
+    color: #f8f4eb;
+  }
+
+  /* A note instead of a button, such as "buy it in person on the night". */
+  .buy-note {
+    display: inline-block;
+    margin: 0;
+    padding: 0.7rem 1rem;
+    background: var(--pink);
+    color: #f8f4eb;
+    font: 500 0.75rem/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-1deg);
+  }
+
+  .sold-out {
+    justify-content: center;
+    border: 1px dashed var(--black);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 700px) {
+    .product {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pictures {
+      margin-bottom: 1rem;
+    }
+  }
+</style>

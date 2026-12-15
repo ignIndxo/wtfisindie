@@ -63,6 +63,39 @@ Pick a few of the best photos from each night rather than a whole album. This
 repository is public, so only add photos the club may publish and that the people
 in them would be happy to see.
 
+## Adding merch
+
+Make a folder in `src/content/merch/` for the product, with its photos and an
+`index.md`:
+
+```markdown
+---
+title: WTF is Indie? T-shirt
+price: "£20"
+sizes: [S, M, L, XL]
+buyUrl: https://example.com/the-shop-page
+buyNote: Buy it in person on the night.
+added: 2026-12-15
+photos:
+  - file: ./front.jpg
+    alt: What the photo shows, for people who can't see it
+  - file: ./back.jpg
+    alt: The back of the t-shirt
+---
+
+A few lines about the product. Leave a blank line between paragraphs.
+```
+
+- `price`, `sizes`, `buyUrl`, `buyNote` and the description under the `---` are
+  optional. The price is shown as written.
+- The site can't take payments itself. `buyUrl` is where the button goes (a shop
+  page). Without one, a `buyNote` such as `Buy it in person on the night.` is shown
+  instead of a button; with neither, the button sends people to Instagram.
+- Add `soldOut: true` to show "SOLD OUT" instead of a button.
+- The first photo is the main one; the rest show as small pictures under it.
+- A mistake (such as a `buyUrl` that isn't a web address) stops the build and says
+  which field to fix. Until a product exists, the section shows a placeholder.
+
 ## Publishing
 
 Once this is on `main` and the repository's Pages source is set to "GitHub
