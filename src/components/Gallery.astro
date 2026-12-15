@@ -55,6 +55,16 @@ const hasPhotos = photos.length > 0;
       ALBUMS ON FACEBOOK ↗
     </a>
   </div>
+
+  {
+    hasPhotos && (
+      <p class="takedown">
+        Not happy with a photo of you? Message us on{" "}
+        <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll take
+        it down.
+      </p>
+    )
+  }
 </section>
 
 <style>
@@ -137,6 +147,18 @@ const hasPhotos = photos.length > 0;
     justify-content: center;
     gap: 1.5rem 2.5rem;
     margin-top: 4rem;
+  }
+
+  .takedown {
+    max-width: 34rem;
+    margin: 2.5rem auto 0;
+    font: 0.68rem/1.7 var(--font-mono);
+    text-align: center;
+  }
+
+  .takedown a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 600px) {
