@@ -1,0 +1,260 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import placeholder from "../assets/placeholders/photo.svg";
+import { newestFirst } from "../lib/zine";
+
+const [latest, ...older] = newestFirst(await getCollection("zine"));
+const cover = latest?.data.photos[0];
+---
+
+{
+  latest && (
+    <section class="zine" id="zine">
+      {/* A mock magazine cover. The article itself is linked beside it. */}
+      <div class="art" aria-hidden="true">
+        <div class="back-sheet">
+          READ
+          <br />
+          BETWEEN
+          <br />
+          THE LINES
+        </div>
+        <div class="cover">
+          <p class="cover-title">
+            WTF
+            <br />
+            <span>IS</span>
+            <br />
+            INDIE?
+          </p>
+          <div class="cover-photo">
+            {cover ? (
+              <Image src={cover.file} alt="" widths={[400, cover.file.width]} sizes="320px" />
+            ) : (
+              <img src={placeholder.src} alt="" />
+            )}
+          </div>
+          <p class="cover-footer">BANDS / BARS / BAD IDEAS</p>
+        </div>
+        <p class="tape">FRESH OFF THE PHOTOCOPIER</p>
+      </div>
+
+      <div class="copy">
+        <p class="eyebrow">THE LITTLE MAGAZINE</p>
+        <h2 class="display-heading">
+          THE <span class="outline">ZINE</span>
+          <br />
+          IS ALIVE
+        </h2>
+
+        <p class="label">
+          {latest.data.section} by {latest.data.author}
+        </p>
+        <h3 class="display-heading">{latest.data.title}</h3>
+        <p class="teaser">{latest.data.teaser}</p>
+        <a class="button button-dark" href={`/zine/${latest.id}/`}>
+          READ IT <b>↗</b>
+        </a>
+
+        {older.length > 0 && (
+          <div class="more">
+            <p class="label">More from the zine</p>
+            <ul>
+              {older.map((article) => (
+                <li>
+                  <a href={`/zine/${article.id}/`}>{article.data.title} →</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .zine {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+    overflow: hidden; /* clip the tilted artwork at the section edge */
+    padding: clamp(6rem, 11vw, 10rem) 10vw;
+    border-block: 1px solid var(--rule);
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 5px,
+        color-mix(in srgb, var(--ink) 4%, transparent) 6px
+      ),
+      var(--surface);
+  }
+
+  .art {
+    position: relative;
+    min-height: 610px;
+  }
+
+  .cover,
+  .back-sheet {
+    position: absolute;
+    width: min(75%, 380px);
+    aspect-ratio: 0.72;
+    border: 1px solid var(--ink);
+    box-shadow: 10px 11px 0 var(--black);
+  }
+
+  .back-sheet {
+    top: 3%;
+    left: 3%;
+    padding: 2rem;
+    background: var(--pink);
+    color: #f8f4eb;
+    font: 3rem/0.95 var(--font-heading);
+    transform: rotate(-9deg);
+  }
+
+  .cover {
+    top: 2%;
+    left: 16%;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    overflow: hidden;
+    padding: 1.2rem;
+    background: var(--paper);
+    transform: rotate(4deg);
+  }
+
+  .cover p {
+    margin: 0;
+    font: 0.55rem var(--font-mono);
+  }
+
+  .cover .cover-title {
+    position: relative;
+    z-index: 1;
+    margin-top: 0.8rem;
+    font-family: var(--font-display);
+    font-size: 24cqw; /* scales with the cover, not the window */
+    font-style: italic;
+    line-height: 0.84;
+  }
+
+  .cover-title span {
+    color: var(--pink);
+  }
+
+  /* The photo takes whatever height is left, so the footer line always fits. */
+  .cover-photo {
+    flex: 1;
+    min-height: 0;
+    margin: 1rem -2rem 0 2rem;
+    padding: 8px;
+    border: 1px solid var(--ink);
+    background: var(--white);
+    transform: rotate(-3deg);
+  }
+
+  .cover-photo :global(img) {
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.45);
+  }
+
+  .cover .cover-footer {
+    margin-top: 1.2rem;
+    font-weight: 500;
+  }
+
+  .tape {
+    position: absolute;
+    z-index: 2;
+    bottom: 4%;
+    left: 0;
+    margin: 0;
+    padding: 8px 18px;
+    background: var(--butter);
+    color: var(--black);
+    font: 500 0.65rem var(--font-mono);
+    box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+    transform: rotate(-5deg);
+  }
+
+  h2 {
+    margin: 0 0 2.5rem;
+    font-size: clamp(3rem, 6vw, 6.4rem);
+    line-height: 0.82;
+  }
+
+  h3 {
+    margin: 0.4rem 0 0.8rem;
+    font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+    line-height: 0.95;
+  }
+
+  .label {
+    margin: 0;
+    font: 500 0.68rem var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .teaser {
+    max-width: 580px;
+    margin: 0 0 2rem;
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+
+  .more {
+    margin-top: 2.5rem;
+  }
+
+  .more ul {
+    margin: 0.8rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+    list-style: none;
+  }
+
+  .more li a {
+    display: block;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--ink);
+    font: 0.75rem var(--font-mono);
+  }
+
+  @media (max-width: 900px) {
+    .zine {
+      grid-template-columns: 1fr;
+    }
+
+    .art {
+      width: min(100%, 570px);
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .zine {
+      padding-right: 6vw;
+      padding-left: 6vw;
+    }
+
+    .art {
+      min-height: 490px;
+    }
+
+    .cover,
+    .back-sheet {
+      width: 75%;
+    }
+
+    .back-sheet {
+      font-size: 2rem;
+    }
+  }
+</style>

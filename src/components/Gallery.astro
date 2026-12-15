@@ -1,0 +1,190 @@
+---
+import { getImage, Image } from "astro:assets";
+import placeholder from "../assets/placeholders/photo.svg";
+import { site } from "../config/site";
+import { formatNightDate } from "../lib/gallery";
+import { getNights } from "../lib/photos";
+import SectionHeading from "./SectionHeading.astro";
+
+// The four newest photos. The rest are on the photos page.
+const newest = getNights()
+  .flatMap(({ night, photos }) => photos.map((photo) => ({ night, photo })))
+  .slice(0, 4);
+
+const photos = await Promise.all(
+  newest.map(async ({ night, photo }) => ({
+    photo,
+    full: (await getImage({ src: photo, width: 1600, format: "webp" })).src,
+    alt: `Photo from ${night.title}`,
+    caption: `${night.title.toUpperCase()} / ${formatNightDate(night.date)}`,
+  })),
+);
+const hasPhotos = photos.length > 0;
+---
+
+<section class="gallery section-shell" id="gallery">
+  <SectionHeading eyebrow="RECENT EVIDENCE">
+    SEEN<br /><em>OUT</em>
+    <Fragment slot="note">you looked good<br />last night x</Fragment>
+  </SectionHeading>
+
+  <div class="grid" data-count={hasPhotos ? photos.length : 4}>
+    {
+      hasPhotos
+        ? photos.map(({ photo, full, alt, caption }) => (
+            <button type="button" class="photo" data-full={full} data-alt={alt} data-caption={caption}>
+              <Image src={photo} alt={alt} widths={[480, 800]} sizes="(max-width: 600px) 90vw, 30vw" />
+              <span>{caption}</span>
+            </button>
+          ))
+        : [0, 1, 2, 3].map(() => (
+            <div class="photo">
+              <img src={placeholder.src} alt="Placeholder for a photo from a WTF is Indie? night" />
+              <span>PHOTO COMING SOON</span>
+            </div>
+          ))
+    }
+  </div>
+
+  <div class="more">
+    {hasPhotos && <a class="button button-outline" href="/photos/">VIEW THE WHOLE ROLL →</a>}
+    <a class="text-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+      MORE ON INSTAGRAM ↗
+    </a>
+    <a class="text-link" href={site.facebookUrl} target="_blank" rel="noopener noreferrer">
+      ALBUMS ON FACEBOOK ↗
+    </a>
+  </div>
+
+  {
+    hasPhotos && (
+      <p class="credit">
+        PHOTOS BY{" "}
+        <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+          @{site.photographer.handle.toUpperCase()}
+        </a>
+      </p>
+    )
+  }
+
+  {
+    hasPhotos && (
+      <p class="takedown">
+        Not happy with a photo of you? Message us on{" "}
+        <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll take
+        it down.
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .gallery {
+    overflow: hidden;
+  }
+
+  /* Two columns of landscape prints, each tilted a little like photos on a table. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.6rem 2.2rem;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .grid[data-count="1"] {
+    grid-template-columns: minmax(0, 32rem);
+    justify-content: center;
+  }
+
+  .photo {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 36px;
+    border: 0;
+    background: var(--white);
+    box-shadow: 4px 5px 0 var(--pink);
+    color: var(--black);
+    text-align: left;
+    transition: transform 200ms ease;
+  }
+
+  button.photo {
+    cursor: zoom-in;
+  }
+
+  .photo:hover {
+    z-index: 2;
+    transform: rotate(0deg) scale(1.025);
+  }
+
+  /* The photos are in colour: the club's own pictures, not a photocopy. */
+  .photo :global(img),
+  .photo > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .photo span {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font: 0.57rem var(--font-mono);
+  }
+
+  .photo:nth-child(1) {
+    transform: rotate(-2.5deg);
+  }
+
+  .photo:nth-child(2) {
+    transform: rotate(2deg);
+  }
+
+  .photo:nth-child(3) {
+    transform: rotate(1.5deg);
+  }
+
+  .photo:nth-child(4) {
+    transform: rotate(-2deg);
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 2.5rem;
+    margin-top: 4rem;
+  }
+
+  .credit {
+    margin: 2.5rem 0 0;
+    font: 500 0.68rem/1.7 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .takedown {
+    max-width: 34rem;
+    margin: 0.8rem auto 0;
+    font: 0.68rem/1.7 var(--font-mono);
+    text-align: center;
+  }
+
+  .credit a,
+  .takedown a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.4rem;
+      padding: 0 3vw;
+    }
+  }
+</style>

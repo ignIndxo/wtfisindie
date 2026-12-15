@@ -1,0 +1,27 @@
+{
+  "name": "wtfisindie",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "scrape": "node scripts/scrape-fatsoma.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "@fontsource/archivo-black": "5.3.0",
+    "@fontsource/courier-prime": "5.3.0",
+    "@fontsource/dm-mono": "5.3.0",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.4.13",
+    "tailwindcss": "4.3.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
+}

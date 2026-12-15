@@ -1,0 +1,183 @@
+---
+import { getImage, Image } from "astro:assets";
+import Lightbox from "../components/Lightbox.astro";
+import Layout from "../layouts/Layout.astro";
+import { site } from "../config/site";
+import { formatNightDate } from "../lib/gallery";
+import { getNights } from "../lib/photos";
+
+const nights = await Promise.all(
+  getNights().map(async ({ night, photos }) => ({
+    night,
+    heading: night.title.toUpperCase(),
+    date: formatNightDate(night.date),
+    photos: await Promise.all(
+      photos.map(async (photo) => ({
+        photo,
+        full: (await getImage({ src: photo, width: 1600, format: "webp" })).src,
+      })),
+    ),
+  })),
+);
+---
+
+<Layout
+  title="Photos | WTF is Indie?"
+  description="Photos from WTF is Indie? nights in Southampton."
+>
+  <main id="main" class="photos section-shell">
+    <p class="eyebrow">RECENT EVIDENCE</p>
+    <h1 class="display-heading">ALL THE <span class="outline">PHOTOS</span></h1>
+
+    {
+      nights.length === 0 && (
+        <p class="empty">
+          No photos yet. See{" "}
+          <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a> or{" "}
+          <a href={site.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a> for the
+          latest.
+        </p>
+      )
+    }
+
+    {
+      nights.map(({ night, heading, date, photos }) => (
+        <section class="night" aria-labelledby={night.folder}>
+          <h2 id={night.folder} class="display-heading">
+            {heading}
+          </h2>
+          <p class="date">
+            {date} · PHOTOS BY{" "}
+            <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+              @{site.photographer.handle.toUpperCase()}
+            </a>
+          </p>
+          <div class="grid">
+            {photos.map(({ photo, full }) => (
+              <button
+                type="button"
+                class="photo"
+                data-full={full}
+                data-alt={`Photo from ${night.title}`}
+                data-caption={`${heading} / ${date}`}
+              >
+                <Image
+                  src={photo}
+                  alt={`Photo from ${night.title}`}
+                  widths={[400, 700]}
+                  sizes="(max-width: 600px) 90vw, 30vw"
+                />
+              </button>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    {
+      nights.length > 0 && (
+        <p class="takedown">
+          Not happy with a photo of you? Message us on{" "}
+          <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll
+          take it down.
+        </p>
+      )
+    }
+
+    <p class="elsewhere">
+      <a class="text-link" href="/#gallery">← BACK TO THE HOME PAGE</a>
+      <a class="text-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+        MORE ON INSTAGRAM ↗
+      </a>
+      <a class="text-link" href={site.facebookUrl} target="_blank" rel="noopener noreferrer">
+        ALBUMS ON FACEBOOK ↗
+      </a>
+    </p>
+
+    <Lightbox />
+  </main>
+</Layout>
+
+<style>
+  h1 {
+    margin: 0 0 3rem;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.85;
+  }
+
+  .night {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3.4rem);
+    line-height: 0.95;
+  }
+
+  .date {
+    margin: 0.6rem 0 1.8rem;
+    font: 500 0.7rem var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+
+  .date a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 1.6rem;
+  }
+
+  .photo {
+    padding: 8px 8px 8px;
+    border: 0;
+    background: var(--white);
+    box-shadow: 4px 5px 0 var(--pink);
+    cursor: zoom-in;
+    transition: transform 200ms ease;
+  }
+
+  .photo:hover {
+    transform: rotate(-1deg) scale(1.02);
+  }
+
+  .photo :global(img) {
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .takedown {
+    max-width: 34rem;
+    margin: 4rem 0 0;
+    font: 0.68rem/1.7 var(--font-mono);
+  }
+
+  .takedown a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .empty {
+    max-width: 36rem;
+    font: 0.85rem/1.7 var(--font-mono);
+  }
+
+  .empty a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .elsewhere {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    margin: 5rem 0 0;
+  }
+</style>
