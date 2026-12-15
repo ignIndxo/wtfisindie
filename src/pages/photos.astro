@@ -46,7 +46,12 @@ const nights = await Promise.all(
           <h2 id={night.folder} class="display-heading">
             {heading}
           </h2>
-          <p class="date">{date}</p>
+          <p class="date">
+            {date} · PHOTOS BY{" "}
+            <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+              @{site.photographer.handle.toUpperCase()}
+            </a>
+          </p>
           <div class="grid">
             {photos.map(({ photo, full }) => (
               <button
@@ -116,6 +121,11 @@ const nights = await Promise.all(
     margin: 0.6rem 0 1.8rem;
     font: 500 0.7rem var(--font-mono);
     letter-spacing: 0.1em;
+  }
+
+  .date a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .grid {

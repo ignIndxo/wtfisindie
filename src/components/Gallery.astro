@@ -58,6 +58,17 @@ const hasPhotos = photos.length > 0;
 
   {
     hasPhotos && (
+      <p class="credit">
+        PHOTOS BY{" "}
+        <a href={site.photographer.url} target="_blank" rel="noopener noreferrer">
+          @{site.photographer.handle.toUpperCase()}
+        </a>
+      </p>
+    )
+  }
+
+  {
+    hasPhotos && (
       <p class="takedown">
         Not happy with a photo of you? Message us on{" "}
         <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll take
@@ -149,13 +160,21 @@ const hasPhotos = photos.length > 0;
     margin-top: 4rem;
   }
 
+  .credit {
+    margin: 2.5rem 0 0;
+    font: 500 0.68rem/1.7 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
   .takedown {
     max-width: 34rem;
-    margin: 2.5rem auto 0;
+    margin: 0.8rem auto 0;
     font: 0.68rem/1.7 var(--font-mono);
     text-align: center;
   }
 
+  .credit a,
   .takedown a {
     text-decoration: underline;
     text-underline-offset: 0.2em;
