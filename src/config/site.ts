@@ -18,6 +18,3 @@ export const nav = [
   { label: "PHOTOS", href: "/#gallery" },
   { label: "MERCH", href: "/#merch" },
 ] as const;
-
-// Placeholder until the zine content supplies the latest issue number.
-export const latestIssue = 4;

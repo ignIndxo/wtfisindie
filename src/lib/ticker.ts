@@ -13,11 +13,18 @@ export function shortEventName(title: string): string {
   return short || title.trim();
 }
 
-/** The scrolling banner messages. The ticket line needs an upcoming event. */
-export function buildTickerItems(nextEventTitle: string | undefined, latestIssue: number) {
+interface TickerContent {
+  /** The next upcoming event's title, for the tickets message. */
+  nextEventTitle?: string;
+  /** The newest zine article's title, for the zine message. */
+  latestZineTitle?: string;
+}
+
+/** The scrolling banner messages. Each live message is left out when it has nothing to show. */
+export function buildTickerItems({ nextEventTitle, latestZineTitle }: TickerContent) {
   return [
     ...(nextEventTitle ? [`${shortEventName(nextEventTitle).toUpperCase()} TICKETS OUT`] : []),
     "BEST CLUB NIGHT IN SOUTHAMPTON",
-    `ISSUE ${String(latestIssue).padStart(3, "0")} OUT NOW`,
+    ...(latestZineTitle ? [`NEW IN THE ZINE: ${latestZineTitle.toUpperCase()}`] : []),
   ];
 }
