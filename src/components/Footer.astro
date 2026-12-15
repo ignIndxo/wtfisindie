@@ -18,6 +18,10 @@ import Logo from "./Logo.astro";
         rel="noopener noreferrer">CONTACT ↗</a
       >
     </div>
+    <p class="credit">
+      WEBSITE MADE BY{" "}
+      <a href={site.builder.url} target="_blank" rel="noopener noreferrer">{site.builder.name.toUpperCase()}</a>
+    </p>
   </div>
 </footer>
 
@@ -55,8 +59,20 @@ import Logo from "./Logo.astro";
     gap: 1.5rem;
   }
 
-  .footer-bottom div a {
+  .footer-bottom div a,
+  .credit {
     font: 0.58rem/1.7 var(--font-mono);
+  }
+
+  .credit {
+    justify-self: end;
+    margin: 0;
+    text-align: right;
+  }
+
+  .credit a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 600px) {
@@ -67,6 +83,11 @@ import Logo from "./Logo.astro";
 
     .footer-bottom div {
       flex-wrap: wrap;
+    }
+
+    .credit {
+      justify-self: start;
+      text-align: left;
     }
   }
 </style>
