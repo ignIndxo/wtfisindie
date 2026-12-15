@@ -189,3 +189,29 @@
     padding: clamp(5rem, 10vw, 9rem) 6vw;
   }
 }
+
+/* Skip link: hidden until a keyboard user tabs to it, so they can jump past the menu. */
+@layer components {
+  .skip-link {
+    position: absolute;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    padding: 0.8rem 1.2rem;
+    background: var(--pink);
+    color: #fff;
+    font: 700 0.8rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: translateY(-120%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Land below the sticky header, not under it. */
+  #main {
+    scroll-margin-top: 76px;
+  }
+}

@@ -2,6 +2,12 @@ name: Publish site
 
 # Fetches the latest Fatsoma events, builds the site and publishes it to GitHub
 # Pages. If any step fails, the site that is already live stays as it is.
+#
+# Automatic runs (daily, and on pushes to main) accept a profile with no events,
+# so a quiet week publishes "next night to be announced" instead of failing and
+# leaving a finished event in the top bar. A manual run stays strict unless the
+# box below is ticked. Either way, a page that is not the club's profile, or an
+# event that cannot be read, still fails.
 on:
   push:
     branches: [main]
@@ -12,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       allow_empty:
-        description: Publish even if Fatsoma lists no events
+        description: Publish even if Fatsoma lists no events (automatic runs always do)
         type: boolean
         default: false
 
@@ -39,7 +45,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Fetch events from Fatsoma
-        run: npm run scrape -- ${{ inputs.allow_empty && '--allow-empty' || '' }}
+        run: npm run scrape -- ${{ (github.event_name != 'workflow_dispatch' || inputs.allow_empty) && '--allow-empty' || '' }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

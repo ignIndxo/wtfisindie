@@ -105,9 +105,11 @@ Actions", the **Publish site** workflow fetches events, builds and publishes:
 - on every push to `main`;
 - by hand: **Actions → Publish site → Run workflow**.
 
-If it fails, the live site stays as it was; open the failed run on the Actions
-tab to see why. If it failed because Fatsoma really lists no events, run it by
-hand with "Publish even if Fatsoma lists no events" ticked.
+The daily and push runs accept a Fatsoma profile with no events, so a quiet week
+publishes "Next night to be announced" and drops the ticket line from the top
+bar. If a run fails, the live site stays as it was; open the failed run on the
+Actions tab to see why. A run started by hand is strict about an empty list
+unless "Publish even if Fatsoma lists no events" is ticked.
 
 GitHub turns off scheduled workflows in a public repository after 60 days with no
 repository activity. Re-enable it from the Actions tab.
