@@ -4,7 +4,6 @@ import placeholder from "../assets/placeholders/photo.svg";
 import { site } from "../config/site";
 import { formatNightDate } from "../lib/gallery";
 import { getNights } from "../lib/photos";
-import Lightbox from "./Lightbox.astro";
 import SectionHeading from "./SectionHeading.astro";
 
 // The four newest photos. The rest are on the photos page.
@@ -56,8 +55,6 @@ const hasPhotos = photos.length > 0;
       ALBUMS ON FACEBOOK ↗
     </a>
   </div>
-
-  <Lightbox />
 </section>
 
 <style>

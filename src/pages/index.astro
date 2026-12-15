@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Events from "../components/Events.astro";
 import Gallery from "../components/Gallery.astro";
 import Hero from "../components/Hero.astro";
+import Lightbox from "../components/Lightbox.astro";
+import Merch from "../components/Merch.astro";
 import ZineFeature from "../components/ZineFeature.astro";
 ---
 
@@ -12,5 +14,8 @@ import ZineFeature from "../components/ZineFeature.astro";
     <Events />
     <ZineFeature />
     <Gallery />
+    <Merch />
   </main>
+  <!-- One photo viewer for the whole page: the gallery and merch photos both open it. -->
+  <Lightbox />
 </Layout>
