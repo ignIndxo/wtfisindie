@@ -1,0 +1,187 @@
+---
+import { getImage, Image } from "astro:assets";
+import placeholder from "../assets/placeholders/photo.svg";
+import { site } from "../config/site";
+import { formatNightDate } from "../lib/gallery";
+import { getNights } from "../lib/photos";
+import Lightbox from "./Lightbox.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+// The four newest photos. The rest are on the photos page.
+const newest = getNights()
+  .flatMap(({ night, photos }) => photos.map((photo) => ({ night, photo })))
+  .slice(0, 4);
+
+const photos = await Promise.all(
+  newest.map(async ({ night, photo }) => ({
+    photo,
+    full: (await getImage({ src: photo, width: 1600, format: "webp" })).src,
+    alt: `Photo from ${night.title}`,
+    caption: `${night.title.toUpperCase()} / ${formatNightDate(night.date)}`,
+  })),
+);
+const hasPhotos = photos.length > 0;
+---
+
+<section class="gallery section-shell" id="gallery">
+  <SectionHeading eyebrow="RECENT EVIDENCE">
+    SEEN<br /><em>OUT</em>
+    <Fragment slot="note">you looked good<br />last night x</Fragment>
+  </SectionHeading>
+
+  <div class="grid" data-count={hasPhotos ? photos.length : 4}>
+    {
+      hasPhotos
+        ? photos.map(({ photo, full, alt, caption }) => (
+            <button type="button" class="photo" data-full={full} data-alt={alt} data-caption={caption}>
+              <Image src={photo} alt={alt} widths={[480, 800]} sizes="(max-width: 600px) 90vw, 30vw" />
+              <span>{caption}</span>
+            </button>
+          ))
+        : [0, 1, 2, 3].map(() => (
+            <div class="photo">
+              <img src={placeholder.src} alt="Placeholder for a photo from a WTF is Indie? night" />
+              <span>PHOTO COMING SOON</span>
+            </div>
+          ))
+    }
+  </div>
+
+  <div class="more">
+    {hasPhotos && <a class="button button-outline" href="/photos/">VIEW THE WHOLE ROLL →</a>}
+    <a class="text-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+      MORE ON INSTAGRAM ↗
+    </a>
+    <a class="text-link" href={site.facebookUrl} target="_blank" rel="noopener noreferrer">
+      ALBUMS ON FACEBOOK ↗
+    </a>
+  </div>
+
+  <Lightbox />
+</section>
+
+<style>
+  .gallery {
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.8fr 1fr;
+    grid-template-rows: repeat(2, minmax(220px, 330px));
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .photo {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 36px;
+    border: 0;
+    background: var(--white);
+    box-shadow: 4px 5px 0 var(--pink);
+    color: var(--black);
+    text-align: left;
+    transition: transform 200ms ease;
+  }
+
+  button.photo {
+    cursor: zoom-in;
+  }
+
+  .photo:hover {
+    z-index: 2;
+    transform: rotate(0deg) scale(1.025);
+  }
+
+  .photo :global(img),
+  .photo > img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    filter: var(--photo-filter);
+  }
+
+  .photo span {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font: 0.57rem var(--font-mono);
+  }
+
+  .photo:nth-child(1) {
+    grid-row: 1 / 3;
+    height: 82%;
+    transform: rotate(-3deg);
+  }
+
+  .photo:nth-child(2) {
+    align-self: end;
+    transform: rotate(3deg);
+  }
+
+  .photo:nth-child(3) {
+    grid-row: 1 / 3;
+    height: 92%;
+    transform: rotate(2deg);
+  }
+
+  .photo:nth-child(4) {
+    transform: rotate(-4deg);
+  }
+
+  /* With one or two photos the mosaic would have gaps, so lay them out plainly. */
+  .grid[data-count="1"],
+  .grid[data-count="2"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 26rem));
+    grid-template-rows: auto;
+    justify-content: center;
+  }
+
+  .grid[data-count="1"] .photo,
+  .grid[data-count="2"] .photo {
+    grid-row: auto;
+    height: auto;
+    align-self: auto;
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 2.5rem;
+    margin-top: 4rem;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(2, minmax(280px, 450px));
+    }
+
+    .photo:nth-child(n) {
+      grid-row: auto;
+      height: 92%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      gap: 2.8rem;
+      padding: 0 6vw;
+    }
+
+    .photo:nth-child(n) {
+      height: auto;
+    }
+
+    .photo :global(img),
+    .photo > img {
+      height: 340px;
+    }
+  }
+</style>

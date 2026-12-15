@@ -46,6 +46,23 @@ ones are listed under it.
 Write in normal sentence case; the design decides what appears in capitals. This
 repository is public, so only add words and photos that can be published.
 
+## Adding gallery photos
+
+Make a folder in `src/content/gallery/` for the night, named with its date and a
+name: `2026-12-10-winter-wunderland`. Put the chosen photos in it (JPG, PNG or
+WebP); there is nothing else to fill in.
+
+- The folder name sets the caption: "WINTER WUNDERLAND / 10 DEC 2026".
+- Newest nights come first, and a night's photos go in file-name order.
+- The home page shows the four newest photos; `/photos/` shows every night.
+- Photos are resized automatically.
+- A badly named folder stops the build and says which one to rename.
+- Until there are photos, the home page shows labelled placeholders.
+
+Pick a few of the best photos from each night rather than a whole album. This
+repository is public, so only add photos the club may publish and that the people
+in them would be happy to see.
+
 ## Publishing
 
 Once this is on `main` and the repository's Pages source is set to "GitHub
