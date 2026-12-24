@@ -9,7 +9,10 @@ interface Props {
 const { event } = Astro.props;
 const start = new Date(event.start);
 const { day, month, weekday } = formatLondonDate(start);
-const times = `${formatLondonTime(start)} – ${formatLondonTime(new Date(event.end))}`;
+// A hand-added event's end time is only a guess for taking it off the site, so show the start alone.
+const times = event.manual
+  ? formatLondonTime(start)
+  : `${formatLondonTime(start)} – ${formatLondonTime(new Date(event.end))}`;
 // No price: Fatsoma's event data leaves out the booking fee, so showing it
 // would understate the cost. Ticket prices are on the linked Fatsoma page.
 const details = [weekday, times].join(" · ");
@@ -27,6 +30,7 @@ const details = [weekday, times].join(" · ");
     </h3>
     <p class="venue">{`${event.venue}, ${event.city}`.toUpperCase()}</p>
     <p>{details}</p>
+    {event.detail && <p>{event.detail}</p>}
   </div>
   <span class="round-link" aria-hidden="true">↗</span>
 </article>
