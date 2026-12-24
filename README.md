@@ -96,6 +96,22 @@ A few lines about the product. Leave a blank line between paragraphs.
 - A mistake (such as a `buyUrl` that isn't a web address) stops the build and says
   which field to fix. Until a product exists, the section shows a placeholder.
 
+## Adding an event that is not on Fatsoma
+
+Club nights come from Fatsoma automatically. For something else the club runs, such
+as a quiz, add an entry to `src/config/other-events.ts`: copy the one that is there
+and change its title, times, venue, link and `detail` line.
+
+- Times are in UTC. In winter that is the same as UK time; in summer UK time is an
+  hour ahead, so 7pm is `18:00`.
+- The card shows the start time only. The end time just decides when the event comes
+  off the site, so a rough finish time is fine.
+- `url` is where the card links to. Use the Instagram post or any page about the event.
+- It stays on the site until its end time passes, then drops off the next time the site
+  is published (and straight away on a page that is already open). Old entries can be
+  deleted later, but nothing breaks if they stay.
+- The top bar's "tickets out" message only ever names a Fatsoma event.
+
 ## Publishing
 
 Once this is on `main` and the repository's Pages source is set to "GitHub

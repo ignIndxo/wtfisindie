@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { site } from "../config/site";
-import { getEvents } from "../lib/events";
+import { getEvents, nextTicketedEvent } from "../lib/events";
 import { buildTickerItems } from "../lib/ticker";
 import { newestFirst } from "../lib/zine";
 import HeroVisual from "./HeroVisual.astro";
@@ -9,7 +9,7 @@ import Ticker from "./Ticker.astro";
 
 const [latestArticle] = newestFirst(await getCollection("zine"));
 const tickerItems = buildTickerItems({
-  nextEventTitle: getEvents()[0]?.title,
+  nextEventTitle: nextTicketedEvent(getEvents())?.title,
   latestZineTitle: latestArticle?.data.title,
 });
 ---
